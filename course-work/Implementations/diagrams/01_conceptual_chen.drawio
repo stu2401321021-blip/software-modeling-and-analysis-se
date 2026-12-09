@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T10:00:00.000Z" agent="FirmERP-Generator" version="24.0.0">
+  <diagram id="conceptual-chen" name="Conceptual Model (Chen Notation)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="КОНЦЕПТУАЛЕН МОДЕЛ (Chen's Database Notation) — Firm ERP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="20" width="700" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Entities (Rectangles) -->
+        <mxCell id="ent_company" value="COMPANY&#xa;(Фирма)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="120" y="180" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_site" value="SITE&#xa;(Обект / ГС)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="120" y="420" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_contract" value="CONTRACT&#xa;(Договор)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="660" y="420" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_rh" value="RIGHTS_HOLDER&#xa;(Правоносител)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="420" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_program" value="PROGRAM&#xa;(ТВ Програма)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="660" y="680" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_source" value="PROGRAM_SOURCE&#xa;(Източник)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="680" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_invoice" value="INVOICE&#xa;(Фактура)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="660" y="180" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_user" value="USER&#xa;(Потребител)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="180" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships (Diamonds) -->
+        <mxCell id="rel_owns" value="Притежава" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="135" y="300" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_broadcasts" value="Излъчва по&#xa;(M:N)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="415" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_signed_with" value="Сключен с" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="420" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_provides" value="Предоставя" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="560" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_has_source" value="Приема се от" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="680" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_billed_under" value="Фактурира" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="300" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_verifies" value="Обработва" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="180" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Key Attributes (Ovals) -->
+        <mxCell id="attr_c_id" value="&lt;u&gt;id&lt;/u&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="30" y="110" width="70" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_c_name" value="name, eik" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="120" y="100" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_s_id" value="&lt;u&gt;id&lt;/u&gt;, name, location" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ct_id" value="&lt;u&gt;id&lt;/u&gt;, contract_number,&#xa;subscribers_count, total_fee" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="570" y="520" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rh_id" value="&lt;u&gt;id&lt;/u&gt;, name, eik, vat_number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="340" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_p_id" value="&lt;u&gt;id&lt;/u&gt;, name, variant" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="665" y="780" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_ps_id" value="&lt;u&gt;id&lt;/u&gt;, video_codec, bitrate_mbps" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="780" width="170" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_inv_id" value="&lt;u&gt;id&lt;/u&gt;, invoice_number, amount, status" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="640" y="95" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_u_id" value="&lt;u&gt;id&lt;/u&gt;, username, is_admin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors with Chen Cardinalities (1, N, M) -->
+        <mxCell id="e1" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_company" target="rel_owns"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_owns" target="ent_site"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="M" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_site" target="rel_broadcasts"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_broadcasts" target="ent_contract"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="P" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_broadcasts" target="ent_program"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_contract" target="rel_signed_with"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_signed_with" target="ent_rh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_rh" target="rel_provides"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_provides" target="ent_program"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_program" target="rel_has_source"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_has_source" target="ent_source"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_contract" target="rel_billed_under"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_billed_under" target="ent_invoice"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" value="N" style="endArrow=none;html=1;" edge="1" parent="1" source="ent_invoice" target="rel_verifies"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="1" style="endArrow=none;html=1;" edge="1" parent="1" source="rel_verifies" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Attribute Edges -->
+        <mxCell id="ae1" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_c_id" target="ent_company"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae2" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_c_name" target="ent_company"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae3" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_s_id" target="ent_site"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae4" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_ct_id" target="ent_contract"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae5" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_rh_id" target="ent_rh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae6" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_p_id" target="ent_program"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae7" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_ps_id" target="ent_source"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae8" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_inv_id" target="ent_invoice"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae9" style="endArrow=none;html=1;" edge="1" parent="1" source="attr_u_id" target="ent_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T10:00:00.000Z" agent="FirmERP-Generator" version="24.0.0">
+  <diagram id="dw-uml" name="Data Warehouse Physical Model (UML)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ФИЗИЧЕСКИ МОДЕЛ НА DATA WAREHOUSE (UML Database Notation) — 3 Факта и 7 Измерения" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Fact Tables (3) -->
+        <mxCell id="f_invoices" value="&lt;&lt;Fact Table&gt;&gt;&#xa;FactInvoices&#xa;------------------------&#xa;+ invoice_fact_id : INT &lt;&lt;PK&gt;&gt;&#xa;+ issue_date_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ due_date_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ rights_holder_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ contract_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ company_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ uploaded_by_user_key : INT &lt;&lt;FK&gt;&gt;&#xa;------------------------&#xa;+ invoice_number : NVARCHAR(100)&#xa;+ amount : DECIMAL(12,2)&#xa;+ currency : NVARCHAR(10)&#xa;+ is_paid : BIT&#xa;+ days_to_due : INT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="420" width="250" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f_contracts" value="&lt;&lt;Fact Table&gt;&gt;&#xa;FactContractSubscriptions&#xa;------------------------&#xa;+ contract_fact_id : INT &lt;&lt;PK&gt;&gt;&#xa;+ start_date_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ rights_holder_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ contract_key : INT &lt;&lt;FK&gt;&gt;&#xa;------------------------&#xa;+ subscribers_count : INT&#xa;+ fee_per_subscriber : DECIMAL(10,4)&#xa;+ monthly_total_fee : DECIMAL(12,2)&#xa;+ projected_contract_value : DECIMAL(14,2)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="420" width="260" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f_broadcasts" value="&lt;&lt;Fact Table&gt;&gt;&#xa;FactSiteBroadcasts&#xa;------------------------&#xa;+ broadcast_fact_id : INT &lt;&lt;PK&gt;&gt;&#xa;+ snapshot_date_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ contract_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ site_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ program_key : INT &lt;&lt;FK&gt;&gt;&#xa;+ company_key : INT &lt;&lt;FK&gt;&gt;&#xa;------------------------&#xa;+ bitrate_mbps : DECIMAL(6,2)&#xa;+ allocated_subscribers : INT&#xa;+ allocated_monthly_cost : DECIMAL(12,2)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="420" width="260" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- Dimension Tables (7) -->
+        <mxCell id="d_date" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimDate&#xa;------------------------&#xa;+ date_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ full_date : DATE&#xa;+ month_num : INT&#xa;+ month_name : NVARCHAR&#xa;+ quarter_num : INT&#xa;+ year_num : INT" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_rh" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimRightsHolder&#xa;------------------------&#xa;+ rights_holder_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ rights_holder_id : INT&#xa;+ name : NVARCHAR(150)&#xa;+ eik : NVARCHAR(30)&#xa;+ vat_number : NVARCHAR(30)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="100" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_contract" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimContract&#xa;------------------------&#xa;+ contract_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ contract_id : INT&#xa;+ contract_number : NVARCHAR&#xa;+ duration_months : INT&#xa;+ currency : NVARCHAR(10)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="780" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_company" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimCompany&#xa;------------------------&#xa;+ company_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ company_id : INT&#xa;+ company_name : NVARCHAR&#xa;+ eik : NVARCHAR(20)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="780" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_user" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimUser&#xa;------------------------&#xa;+ user_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ user_id : INT&#xa;+ username : NVARCHAR(50)&#xa;+ full_name : NVARCHAR(100)&#xa;+ role_label : NVARCHAR(50)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="780" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_site" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimSite&#xa;------------------------&#xa;+ site_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ site_id : INT&#xa;+ company_name : NVARCHAR&#xa;+ site_name : NVARCHAR&#xa;+ location : NVARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="780" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_program" value="&lt;&lt;Dimension&gt;&gt;&#xa;DimProgram&#xa;------------------------&#xa;+ program_key : INT &lt;&lt;PK&gt;&gt;&#xa;+ program_id : INT&#xa;+ rights_holder_name : NVARCHAR&#xa;+ program_name : NVARCHAR&#xa;+ variant : NVARCHAR" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="780" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- UML Associations (0..* to 1) -->
+        <mxCell id="u1" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_invoices" target="d_date"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u2" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_invoices" target="d_rh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u3" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_invoices" target="d_contract"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u4" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_invoices" target="d_company"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u5" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_invoices" target="d_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="u6" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_contracts" target="d_date"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u7" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_contracts" target="d_rh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u8" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_contracts" target="d_contract"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="u9" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_broadcasts" target="d_date"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u10" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_broadcasts" target="d_contract"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u11" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_broadcasts" target="d_company"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u12" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_broadcasts" target="d_site"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="u13" value="0..*          1" style="endArrow=open;endFill=0;html=1;" edge="1" parent="1" source="f_broadcasts" target="d_program"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
